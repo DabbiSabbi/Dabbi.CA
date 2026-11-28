@@ -1,11 +1,112 @@
 ---
-import Welcome from '../components/Welcome.astro';
-import Layout from '../layouts/Layout.astro';
-
-// Welcome to Astro! Wondering what to do next? Check out the Astro documentation at https://docs.astro.build
-// Don't want to use any of this? Delete everything in this file, the `assets`, `components`, and `layouts` directories, and start fresh.
+import "../styles/global.css";
 ---
 
-<Layout>
-	<Welcome />
-</Layout>
+<!---<h1 class="text-3xl font-bold underline">
+  Hello world!
+</h1> -->
+
+<canvas id="bg" class="fixed inset-0 h-screen w-screen"></canvas>
+<div id="main" class="w-[98vw] h-[96vh] self-center bg-emerald-bg rounded-[50px] border-6 border-green-950" ></div>
+
+<style>
+  body {
+    min-height: 100vh;
+    background-color: #090D0B;
+    align-items: center;
+    display: flex;
+    justify-content: center;
+  }
+  canvas {
+    position: fixed;
+    inset: 0;
+    width: 100vw;
+    height: 100vh;
+    z-index: -1;
+  }
+</style>
+
+<script>
+
+const canvas = document.querySelector<HTMLCanvasElement>("#bg")!;
+const ctx = canvas.getContext("2d")!;
+
+function resize() {
+  const { width: cw, height: ch } = canvas.getBoundingClientRect();
+  const dpr = window.devicePixelRatio;
+
+  canvas.width = cw * dpr;
+  canvas.height = ch * dpr;
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+  const size = Math.min(cw, ch);
+
+// Blob 1: upper-right
+var blob1 = ctx.createRadialGradient(
+    cw * (4.9/6), ch * (1.7/6),
+    size * 0.02,
+    cw * (5/6) - size * 0.25,
+    ch * (1/6) + size * 0.25,
+    size * 0.8
+);
+
+// Blob 2: lower-left
+var blob2 = ctx.createRadialGradient(
+    cw * (1.3/6), ch * (5.4/6),
+    size * 0.08,
+    cw * (1/6) + size * 0.2,
+    ch * (5/6) - size * 0.3,
+    size * 0.7
+);
+
+var blob3 = ctx.createRadialGradient(
+    cw * (3/6), ch * (3/6),
+    size * 0.04,
+    cw * (2/6) + size * 0.25,
+    ch * (4/6) - size * 0.25,
+    size * 0.5
+);
+
+blob1.addColorStop(0, "rgba(8, 124, 69, 0.2)");
+blob1.addColorStop(0.25, "rgba(16, 185, 129, 0.12)");
+blob1.addColorStop(0.55, "rgba(13, 148, 136, 0.07)");
+blob1.addColorStop(0.8, "rgba(8, 145, 178, 0.07)");
+blob1.addColorStop(1, "rgba(37, 99, 235, 0)");
+
+blob2.addColorStop(0, "rgba(49, 46, 129, 0.2)");
+blob2.addColorStop(0.25, "rgba(79, 70, 229, 0.12)");
+blob2.addColorStop(0.55, "rgba(124, 58, 237, 0.07)");
+blob2.addColorStop(0.8, "rgba(147, 51, 234, 0.07)");
+blob2.addColorStop(1, "rgba(192, 132, 252, 0)");
+
+blob3.addColorStop(0, "rgba(29, 85, 99, 0.26)");
+blob3.addColorStop(0.25, "rgba(48, 128, 179, 0.12)");
+blob3.addColorStop(0.55, "rgba(69, 103, 187, 0.07)");
+blob3.addColorStop(0.8, "rgba(78, 98, 206, 0.03)");
+blob3.addColorStop(1, "rgba(115, 116, 244, 0)");
+
+// Vignette
+const vignetteRadius = Math.hypot(cw / 2, ch / 2);
+const vignette = ctx.createRadialGradient(
+  cw / 2, ch / 2, 0,
+  cw / 2, ch / 2, vignetteRadius
+);
+
+vignette.addColorStop(0, "rgba(0, 0, 2, 0.01)");
+vignette.addColorStop(0.55, "rgba(0, 2, 0, 0.2)");
+vignette.addColorStop(0.82, "rgba(0, 2, 0, 0.12)");
+vignette.addColorStop(1, "rgba(0, 2, 0, 0.4)");
+
+ctx.fillStyle = blob1;
+ctx.fillRect(-0,0, cw , ch);
+ctx.fillStyle = blob2;
+ctx.fillRect(-0,0, cw , ch);
+ctx.fillStyle = blob3;
+ctx.fillRect(-0,0, cw , ch);
+ctx.fillStyle = vignette;
+ctx.fillRect(0, 0, cw, ch);
+}
+
+window.addEventListener("resize", resize);
+resize();
+</script>

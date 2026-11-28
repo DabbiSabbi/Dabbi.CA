@@ -1,0 +1,4 @@
+@import "tailwindcss";
+@theme {
+  --color-emerald-bg: oklch(0.261327 0.050133 173.095823 / 55%);
+}
