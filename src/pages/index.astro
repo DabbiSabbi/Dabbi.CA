@@ -7,7 +7,7 @@ import "../styles/global.css";
 </h1> -->
 
 <canvas id="bg" class="fixed inset-0 h-screen w-screen"></canvas>
-<div id="main" class="w-[98vw] h-[96vh] self-center bg-emerald-bg rounded-[50px] border-6 border-green-950" ></div>
+
 
 <style>
   body {
@@ -31,11 +31,28 @@ import "../styles/global.css";
 const canvas = document.querySelector<HTMLCanvasElement>("#bg")!;
 const ctx = canvas.getContext("2d")!;
 
+const noiseTile = document.createElement("canvas")
+noiseTile.width = 256;
+noiseTile.height = 256;
+
+const noiseCtx = noiseTile.getContext("2d")!;
+const noise = noiseCtx.createImageData(256, 256);
+for (let i = 0; i< noise.data.length; i += 4) {
+  const value = Math.random() * 255;
+  noise.data[i] = value;
+  noise.data[i+1] = value;
+  noise.data[i+2] = value;
+  noise.data[i+3] = 255;
+}
+
+noiseCtx.putImageData(noise, 0, 0);
+const noisePattern = ctx.createPattern(noiseTile, "repeat");
+
 function resize() {
   const { width: cw, height: ch } = canvas.getBoundingClientRect();
   const dpr = window.devicePixelRatio;
 
-  canvas.width = cw * dpr;
+  canvas.width = cw;
   canvas.height = ch * dpr;
   ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
@@ -96,6 +113,14 @@ vignette.addColorStop(0, "rgba(0, 0, 2, 0.01)");
 vignette.addColorStop(0.55, "rgba(0, 2, 0, 0.2)");
 vignette.addColorStop(0.82, "rgba(0, 2, 0, 0.12)");
 vignette.addColorStop(1, "rgba(0, 2, 0, 0.4)");
+
+if (noisePattern) {
+  ctx.save();
+  ctx.globalAlpha = 0.025;
+  ctx.fillStyle = noisePattern;
+  ctx.fillRect(0, 0, cw, ch);
+  ctx.restore();
+}
 
 ctx.fillStyle = blob1;
 ctx.fillRect(-0,0, cw , ch);
