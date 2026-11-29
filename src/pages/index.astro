@@ -8,7 +8,6 @@ import "../styles/global.css";
 
 <canvas id="bg" class="fixed inset-0 h-screen w-screen"></canvas>
 
-
 <style>
   body {
     min-height: 100vh;
@@ -27,9 +26,18 @@ import "../styles/global.css";
 </style>
 
 <script>
-
 const canvas = document.querySelector<HTMLCanvasElement>("#bg")!;
 const ctx = canvas.getContext("2d")!;
+
+let cw = 0;
+let ch = 0;
+let size = 0;
+let dpr = 1;
+
+let xShift = [0, 0, 0]
+let yShift = [0, 0, 0]
+let glow = 1
+
 
 const noiseTile = document.createElement("canvas")
 noiseTile.width = 256;
@@ -49,18 +57,23 @@ noiseCtx.putImageData(noise, 0, 0);
 const noisePattern = ctx.createPattern(noiseTile, "repeat");
 
 function resize() {
-  const { width: cw, height: ch } = canvas.getBoundingClientRect();
-  const dpr = window.devicePixelRatio;
+  const rect = canvas.getBoundingClientRect();
+  cw = rect.width;
+  ch = rect.height;
+  size = Math.min(cw, ch);
+  dpr = window.devicePixelRatio || 1;
 
-  canvas.width = cw;
-  canvas.height = ch * dpr;
+  canvas.width = Math.round(cw * dpr);
+  canvas.height = Math.round(ch * dpr);
   ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
-  const size = Math.min(cw, ch);
+  redraw();
+}
 
+function redraw() {
 // Blob 1: upper-right
 var blob1 = ctx.createRadialGradient(
-    cw * (4.9/6), ch * (1.7/6),
+    cw * (5/6) + xShift[0], ch * (1/6) + yShift[0],
     size * 0.02,
     cw * (5/6) - size * 0.25,
     ch * (1/6) + size * 0.25,
@@ -69,7 +82,7 @@ var blob1 = ctx.createRadialGradient(
 
 // Blob 2: lower-left
 var blob2 = ctx.createRadialGradient(
-    cw * (1.3/6), ch * (5.4/6),
+    cw * (1/6) + xShift[1], ch * (5/6) + yShift[1],
     size * 0.08,
     cw * (1/6) + size * 0.2,
     ch * (5/6) - size * 0.3,
@@ -77,26 +90,26 @@ var blob2 = ctx.createRadialGradient(
 );
 
 var blob3 = ctx.createRadialGradient(
-    cw * (3/6), ch * (3/6),
+    cw * (3/6) + xShift[2], ch * (3/6) + yShift[2],
     size * 0.04,
     cw * (2/6) + size * 0.25,
     ch * (4/6) - size * 0.25,
     size * 0.5
 );
 
-blob1.addColorStop(0, "rgba(8, 124, 69, 0.2)");
+blob1.addColorStop(0, `rgba(8, 124, 69, ${0.2 * glow})`);
 blob1.addColorStop(0.25, "rgba(16, 185, 129, 0.12)");
 blob1.addColorStop(0.55, "rgba(13, 148, 136, 0.07)");
 blob1.addColorStop(0.8, "rgba(8, 145, 178, 0.07)");
 blob1.addColorStop(1, "rgba(37, 99, 235, 0)");
 
-blob2.addColorStop(0, "rgba(49, 46, 129, 0.2)");
+blob2.addColorStop(0, `rgba(49, 46, 129, ${0.2 * glow})`);
 blob2.addColorStop(0.25, "rgba(79, 70, 229, 0.12)");
 blob2.addColorStop(0.55, "rgba(124, 58, 237, 0.07)");
 blob2.addColorStop(0.8, "rgba(147, 51, 234, 0.07)");
 blob2.addColorStop(1, "rgba(192, 132, 252, 0)");
 
-blob3.addColorStop(0, "rgba(29, 85, 99, 0.26)");
+blob3.addColorStop(0, `rgba(29, 85, 99, ${0.26 * glow})`);
 blob3.addColorStop(0.25, "rgba(48, 128, 179, 0.12)");
 blob3.addColorStop(0.55, "rgba(69, 103, 187, 0.07)");
 blob3.addColorStop(0.8, "rgba(78, 98, 206, 0.03)");
@@ -131,6 +144,26 @@ ctx.fillRect(-0,0, cw , ch);
 ctx.fillStyle = vignette;
 ctx.fillRect(0, 0, cw, ch);
 }
+
+function animate(time:number) {
+  xShift[0] = Math.sin(time * 0.0001 * 1) * 90;
+  yShift[0] = Math.sin(time * 0.00005 * 1) * 150;
+
+  xShift[1] = Math.sin(time * 0.0001 * 1) * 90;
+  yShift[1] = Math.sin(time * 0.00005 * 1) * 150;
+
+  xShift[2] = Math.sin(time * 0.0001 * 1) * 50;
+  yShift[2] = Math.sin(time * 0.00005 * 1) * 50;
+
+  glow = 1.875 + Math.sin(time * 0.0001) * 0.875;
+
+  ctx.clearRect(0, 0, cw, ch);
+
+  requestAnimationFrame(animate);
+  redraw();
+}
+
+requestAnimationFrame(animate);
 
 window.addEventListener("resize", resize);
 resize();
