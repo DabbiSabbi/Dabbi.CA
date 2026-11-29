@@ -1,5 +1,10 @@
+@import url("https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&display=swap");
 @import "tailwindcss";
 @theme {
+  --font-space-grotesk: "Space Grotesk", sans-serif;
+  --font-bricolage: "Bricolage Grotesque", sans-serif;
+
   --color-emerald-bg: oklch(0.261327 0.050133 173.095823 / 55%);
-  --color-green-border: oklch(15.6% 0.065 152.934 / 20%)
+  --color-green-border: oklch(15.6% 0.065 152.934 / 20%);
+  --color-mint-white: oklch(95.5% 0.016 167);
 }
