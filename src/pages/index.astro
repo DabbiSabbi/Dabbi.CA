@@ -9,39 +9,35 @@ import "../styles/global.css";
 <head>
     <title>Dabbi</title>
     <meta name="colour-scheme" content="dark">
+    <link rel="icon" type="image/x-icon" href="/favicon.png">
 </head>
 
-<canvas id="bg" class="fixed inset-0 h-screen w-screen"></canvas>
-<div class="self-center flex flex-col  items-center">
-  
-  <h1 class=" text-[180px] leading-none text-mint-white font-bricolage font-extrabold">DABBI</h1>
-  <div class="flex justify-center gap-2">
-    <a href="https://github.com/DabbiSabbi" class="">
-      <img src="/GitHub_Invertocat_White.png" alt="Github Logo" style="width:60px;height:60px">
-    </a>
-    <a href="https://www.last.fm/user/DabbiSabbi" class="">
-      <img src="/lastfm.png" alt="LastFM Logo" style="width:60px;height:60px">
-    </a>
-    <a href="mailto:Dabbi@dabbi.xyz" class="">
-      <img src="/email.png" alt="Email Icon" style="width:60px;height:60px">
-    </a>
+<section id="topBun" class="min-h-screen flex relative items-center justify-center">
+  <canvas id="bg" class=" absolute inset-0 w-full h-full -z-1"></canvas>
+  <div class="self-center flex flex-col  items-center">
+    
+    <h1 class=" text-[180px] leading-none text-mint-white font-bricolage font-extrabold">DABBI</h1>
+    <div class="flex justify-center gap-2">
+      <a href="https://github.com/DabbiSabbi" class="">
+        <img src="/GitHub_Invertocat_White.png" alt="Github Logo" style="width:60px;height:60px">
+      </a>
+      <a href="https://www.last.fm/user/DabbiSabbi" class="">
+        <img src="/lastfm.png" alt="LastFM Logo" style="width:60px;height:60px">
+      </a>
+      <a href="mailto:Dabbi@dabbi.xyz" class="">
+        <img src="/email.png" alt="Email Icon" style="width:60px;height:60px">
+      </a>
+    </div>
   </div>
-</div>
+</section>
+<section id="patty"></section>
 
 <style>
   body {
     min-height: 100vh;
     background-color: #090D0B;
     align-items: center;
-    display: flex;
     justify-content: center;
-  }
-  canvas {
-    position: fixed;
-    inset: 0;
-    width: 100vw;
-    height: 100vh;
-    z-index: -1;
   }
 </style>
 
