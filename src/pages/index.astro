@@ -30,7 +30,10 @@ import "../styles/global.css";
     </div>
   </div>
 </section>
-<section id="patty"></section>
+<section id="patty" class=" min-h-screen p-10 grid grid-cols-2">
+  <img src="https://avatars.githubusercontent.com/u/202452233?v=4" alt="Imported Github Profile Image" class="col-1 rounded-full right-10 size-100 self-center">
+  <p class=" self-start text-4xl col-2 pt-30 font-bold text-center">I'm Diego, a Canadian highschooler & <a href="https://hackclub.com/" aria-label="Join the club!">hackclubber</a> interested in robotics, CAD, 3D printing and software development. I like listening to artists such as: Nirvana, Pixies and Billy Uomo.</p>
+</section>
 
 <style>
   body {
@@ -39,9 +42,14 @@ import "../styles/global.css";
     align-items: center;
     justify-content: center;
   }
+  #bg {
+  -webkit-mask-image: linear-gradient(to bottom, #000 70%, transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 70%, transparent 100%);
+}
 </style>
 
 <script>
+// canvas and resizing
 const canvas = document.querySelector<HTMLCanvasElement>("#bg")!;
 const ctx = canvas.getContext("2d")!;
 
